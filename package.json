@@ -1,0 +1,33 @@
+{
+  "name": "ultimate-tic-tac-toe",
+  "version": "2.0.0",
+  "description": "Ultimate Tic-Tac-Toe with MCTS AI, online play and a daily puzzle",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krish2248/Tic-Tac-Toe.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/krish2248/Tic-Tac-Toe/issues"
+  },
+  "homepage": "https://github.com/krish2248/Tic-Tac-Toe#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5"
+  },
+  "private": true
+}
