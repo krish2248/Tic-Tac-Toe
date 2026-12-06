@@ -1,64 +1,26 @@
-## Demo
+# Ultimate Tic-Tac-Toe
 
-Check out the live demo of the game: [Tic Tac Toe Demo](https://krish2248.github.io/Tic-Tac-Toe/)
+![A finished game on the chalkboard theme](docs/screenshot.png)
 
-# Tic Tac Toe
+**Play:** https://krish2248.github.io/Tic-Tac-Toe/
 
-A fun and interactive Tic Tac Toe game built with HTML, CSS, and JavaScript. This project features a responsive design, dark mode, score tracking, and a timer for each player's turn.
+Nine tic-tac-toe boards in one: the cell you play in decides which small board your opponent must play in next. Plus classic 3×3 as a warm-up.
 
 ## Features
+- **Ultimate vs AI**: Monte Carlo Tree Search in a Web Worker. Easy 200 / Medium 2,000 / Hard 20,000 simulations per move, Insane thinks for 2 seconds. Playouts always take an immediate game win.
+- **Classic vs AI**: Beatable (55 % random), Tricky (20 % random), Unbeatable (perfect minimax — tests prove it never loses against any line of play).
+- **Online**: send a link, play a friend peer-to-peer (WebRTC); rematch alternates who starts.
+- **Daily puzzle**: date-seeded position where exactly one move forces a win in 2, verified by exact search; the defender plays its best reply; streaks + share.
+- Hand-drawn SVG marks with stroke animation, glowing active boards, an arrow showing which board your move sends the opponent to, captured boards, a self-drawing win line.
+- Optional move clock (off / 10 s / 30 s): on timeout a random legal move is played — no free points (the old version awarded the opponent a point every 10 s of idling).
+- Hint (runs the Hard AI for you), undo, replay slider after every game, shareable game links, 3-step tutorial on your first Ultimate game, stats by AI level.
+- Themes: Chalkboard (chalk sounds), Notebook paper, plus the arcade's Neon, Paper, Light and Terminal.
 
-- **Two-player gameplay**: Play as Player X or Player O.
-- **Score tracking**: Keeps track of the scores for both players.
-- **Timer**: Each player has 10 seconds to make their move.
-- **Dark mode**: Toggle between light and dark themes.
-- **Responsive design**: Optimized for both desktop and mobile devices.
-- **Reset functionality**: Reset the scores or restart the game at any time.
-- **Winning animations**: Highlights the winning combination.
-
-## How to Play
-
-1. Open the game in your browser.
-2. Player X always starts first.
-3. Take turns clicking on the cells to place your mark (X or O).
-4. The first player to align three marks horizontally, vertically, or diagonally wins.
-5. If all cells are filled without a winner, the game ends in a draw.
-6. Use the "Restart" button to start a new game or the "Reset Score" button to reset the scores.
-
-## Project Structure
-
-## Technologies Used
-
-- **HTML**: For structuring the game layout.
-- **CSS**: For styling the game, including light and dark modes.
-- **JavaScript**: For implementing the game logic and interactivity.
-
-## How to Run Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/krish2248/Tic-Tac-Toe.git
-   ```
-2. Navigate to the project directory:
-   cd Tic-Tac-Toe
-
-3. Open index.html in your browser.
-
----> Code Overview : 
-
-index.html
-The main HTML file contains the structure of the game, including the board, score display, timer, and buttons for restarting and resetting the game.
-
-styles.css
-The CSS file defines the styling for the game, including light and dark modes, responsive design, and animations for winning cells.
-
-script.js
-The JavaScript file implements the game logic, including:
-
-Handling player turns.
-Checking for wins or draws.
-Updating scores.
-Managing the timer.
-Toggling dark mode.
-
-Author : Krish Soni
+## Run
+```bash
+npm install
+npm run dev
+npm test     # rules, all 8 lines, draws, Ultimate send/capture/free-move rules, perfect classic AI, MCTS strength
+npm run build
+```
+MIT licence.

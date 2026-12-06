@@ -1,57 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
-  <title>Tic Tac Toe</title>
-</head>
-<body>
-  <header class="header">
-    <h1>Tic Tac Toe</h1>
-    <button id="darkModeToggle" class="dark-mode-toggle">Dark</button>
-  </header>
-  <div class="score-container">
-    <div class="score" id="playerXScore">
-      <h2>Player X</h2>
-      <p id="scoreX">0</p>
+<!doctype html>
+<html lang="en" data-theme="chalk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ultimate Tic-Tac-Toe — play vs AI, a friend, or the daily puzzle</title>
+    <meta name="description" content="Play Ultimate Tic-Tac-Toe (9 boards in one) free in your browser: Monte Carlo AI from easy to insane, online games with a friend, a daily puzzle and classic tic-tac-toe." />
+    <meta name="theme-color" content="#1f2a24" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Ultimate Tic-Tac-Toe" />
+    <meta property="og:description" content="Nine boards in one. Where you play decides where your opponent plays next." />
+    <script>
+      try { var t = JSON.parse(localStorage.getItem('tic-tac-toe:theme') || localStorage.getItem('arcade:theme') || 'null'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"VideoGame","name":"Ultimate Tic-Tac-Toe","url":"https://krish2248.github.io/Tic-Tac-Toe/","genre":["Board game","Strategy","Puzzle"],"gamePlatform":"Web browser","playMode":["SinglePlayer","MultiPlayer"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Krish Soni"}}
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <main id="view"></main>
+      <footer class="foot">
+        <span>Made by <a href="https://github.com/krish2248">Krish Soni</a></span>
+        <a href="https://github.com/krish2248/Tic-Tac-Toe">Source</a>
+        <a href="https://krish2248.github.io/arcade/">More games</a>
+        <a href="#/stats">Stats</a>
+      </footer>
     </div>
-    <div class="board" id="board">
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-      <div class="cell" data-cell></div>
-    </div>
-    <div class="score" id="playerOScore">
-      <h2>Player O</h2>
-      <p id="scoreO">0</p>
-    </div>
-  </div>
-  <div class="reset-container">
-    <button id="resetScoreButton">Reset Score</button>
-  </div>
-  <div id="timer" class="timer">Time Left: 10s</div>
-  <div class="winning-message" id="winningMessage">
-    <div data-winning-message-text></div>
-  </div>
-  <div class="restart-container">
-    <button id="restartButton">Restart</button>
-  </div>
-  <footer class="footer">
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/krish-soni-460932228/" target="_blank">LinkedIn</a>
-      <a href="https://github.com/krish2248" target="_blank">GitHub</a>
-      <a href="https://medium.com/@sonikrish2248" target="_blank">Medium</a>
-      <a href="https://sonikrish.com" target="_blank">Portfolio</a>
-      <a href="https://www.instagram.com/notkrish03/" target="_blank">Instagram</a>
-    </div>
-  </footer>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
