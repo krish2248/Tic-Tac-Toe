@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="chalk">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Ultimate Tic-Tac-Toe — play vs AI, a friend, or the daily puzzle</title>
     <meta name="description" content="Play Ultimate Tic-Tac-Toe (9 boards in one) free in your browser: Monte Carlo AI from easy to insane, online games with a friend, a daily puzzle and classic tic-tac-toe." />
-    <meta name="theme-color" content="#1f2a24" />
+    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="Ultimate Tic-Tac-Toe" />
     <meta property="og:description" content="Nine boards in one. Where you play decides where your opponent plays next." />
     <script>
-      try { var t = JSON.parse(localStorage.getItem('tic-tac-toe:theme') || localStorage.getItem('arcade:theme') || 'null'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      try { var t = JSON.parse(localStorage.getItem('tic-tac-toe:theme') || localStorage.getItem('arcade:theme') || 'null'); if (['dark', 'chalk', 'notebook', 'paper'].indexOf(t) >= 0) document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"VideoGame","name":"Ultimate Tic-Tac-Toe","url":"https://krish2248.github.io/Tic-Tac-Toe/","genre":["Board game","Strategy","Puzzle"],"gamePlatform":"Web browser","playMode":["SinglePlayer","MultiPlayer"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Krish Soni"}}

@@ -7,6 +7,7 @@ Ultimate Tic-Tac-Toe (main) + classic. Live: https://krish2248.github.io/Tic-Tac
 - 2025-04: vanilla two-player classic tic-tac-toe with a 10 s timer and dark mode.
 - Dec 2026 audit (brief 04) confirmed: idle timer gave the opponent +1 point every 10 s forever (score farming); "Reset score" cleared cells but clicked cells lost their `{ once: true }` handlers; no AI.
 - 2026-12-06 rebuild: Vite + TypeScript; pure rules module with tests; perfect minimax for classic; MCTS for Ultimate in a Web Worker; P2P online; daily puzzle; tutorial; replay + share links; per-move clock where timeout = random move.
+- 2026-12-14: themes changed at Krish's request. Removed Light, Neon and Terminal; added Dark (2048-Dark palette: #0d0d0d bg, white X, jade #4caf70 O) and made it the default. Offered: Dark, Chalkboard, Notebook paper, Paper. Kit got `mountHubBar({ hideHubThemes })`; a saved theme no longer offered falls back to Dark (also in the index.html first-paint script).
 
 ## Architecture
 - `src/engine/rules.ts` Classic + Ultimate (Int8Array state, `next` board, house rule: if all boards decided without a line, more boards wins), share-link encoding (two digits per move).

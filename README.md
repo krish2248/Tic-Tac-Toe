@@ -14,7 +14,7 @@ Nine tic-tac-toe boards in one: the cell you play in decides which small board y
 - Hand-drawn SVG marks with stroke animation, glowing active boards, an arrow showing which board your move sends the opponent to, captured boards, a self-drawing win line.
 - Optional move clock (off / 10 s / 30 s): on timeout a random legal move is played — no free points (the old version awarded the opponent a point every 10 s of idling).
 - Hint (runs the Hard AI for you), undo, replay slider after every game, shareable game links, 3-step tutorial on your first Ultimate game, stats by AI level.
-- Themes: Chalkboard (chalk sounds), Notebook paper, plus the arcade's Neon, Paper, Light and Terminal.
+- Themes: Dark (default; white X and jade-green O on near-black, as in 2048-Dark), Chalkboard (chalk sounds), Notebook paper and Paper.
 
 ## Run
 ```bash

@@ -1,4 +1,12 @@
 :root { --x: var(--p1); --o: var(--p2); --grid: var(--line); --board-bg: var(--surface); }
+/* Dark — same palette as 2048-Dark: near-black, white X, jade green O. */
+[data-theme='dark'] {
+  --bg: #0d0d0d; --bg-2: #111111; --surface: #1a1a1a; --surface-2: #222222; --text: #f0f0f0; --text-2: #c4c4c4; --text-3: #8c8c8c;
+  --line: #2e2e2e; --accent: #4caf70; --accent-2: #f0f0f0; --accent-ink: #0d0d0d; --good: #4caf70; --bad: #e05555; --warn: #f5a623;
+  --p1: #f0f0f0; --p2: #4caf70; --x: #f0f0f0; --o: #4caf70; --grid: #3a3a3a; --board-bg: #1a1a1a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35); --glow: none;
+  color-scheme: dark;
+}
 [data-theme='chalk'] {
   --bg: #1f2a24; --bg-2: #24312a; --surface: #263329; --surface-2: #2e3d32; --text: #f1f1e8; --text-2: #c9cfc3; --text-3: #9aa596;
   --line: #3e5145; --accent: #f6e27a; --accent-ink: #1f2a24; --good: #9be7a0; --bad: #ff9d8a;
@@ -14,10 +22,7 @@
   color-scheme: light;
 }
 [data-theme='notebook'] body { background-color: #fbfaf5; background-image: linear-gradient(90deg, transparent 63px, rgb(220 60 60 / 0.35) 63px 65px, transparent 65px), repeating-linear-gradient(transparent 0 27px, #c9d6ee 27px 28px); }
-[data-theme='neon'] { --x: #ff3fd1; --o: #27e8ff; --grid: #5b3fb0; }
 [data-theme='paper'] { --x: #1f4fa8; --o: #b3261e; --grid: #2a2118; --board-bg: transparent; }
-[data-theme='terminal'] { --x: #8dff9e; --o: #ffb000; --grid: #1c4d25; }
-[data-theme='light'] { --x: #4f46e5; --o: #e11d48; --grid: #c7cbe0; }
 
 .section { width: min(1100px, 100%); margin: 0 auto; padding: var(--space-6) var(--space-4); }
 .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
@@ -88,8 +93,6 @@
 .capture .mark.draw path { animation-duration: 0.7s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 [data-theme='chalk'] .mark path { opacity: 0.92; }
-[data-theme='neon'] .mark path { filter: drop-shadow(0 0 4px currentColor); }
-[data-theme='neon'] .mark.mx { color: var(--x); } [data-theme='neon'] .mark.mo { color: var(--o); }
 .ult-overlay { position: absolute; inset: clamp(6px, 1.6vw, 14px); width: calc(100% - 2 * clamp(6px, 1.6vw, 14px)); height: calc(100% - 2 * clamp(6px, 1.6vw, 14px)); pointer-events: none; overflow: visible; }
 .send path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.5s var(--ease-out) forwards, fadeout 1.3s ease-in forwards; color: var(--accent); }
 @keyframes fadeout { 70% { opacity: 1; } to { opacity: 0; } }

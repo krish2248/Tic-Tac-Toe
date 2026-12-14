@@ -1,13 +1,15 @@
 import './kit/arcade.css';
 import './styles.css';
-import { mountHubBar, initTheme, sfx, toast, store, todayKey, reportProgress, ads } from './kit/kit';
+import { mountHubBar, initTheme, setTheme, sfx, toast, store, todayKey, reportProgress, ads } from './kit/kit';
 import { Ultimate, Classic, encodeMoves, decodeMoves, type ClassicLevel } from './engine/rules';
 import { Engine, type UltLevel, type Puzzle } from './engine/client';
 import { UltimateView, ClassicView, scribble } from './view';
 import { peerSession, type OnlineSession } from './net/online';
 
 const GAME_ID = 'tic-tac-toe';
-initTheme(GAME_ID, 'chalk');
+// Dark is the default; a saved theme this game no longer offers (Light, Neon, Terminal) falls back to it.
+const THEME_IDS = ['dark', 'chalk', 'notebook', 'paper'];
+if (!THEME_IDS.includes(initTheme(GAME_ID, 'dark'))) setTheme(GAME_ID, 'dark');
 const app = document.getElementById('app')!;
 const view = document.getElementById('view')!;
 const engine = new Engine();
@@ -17,9 +19,11 @@ mountHubBar(app, {
   gameId: GAME_ID,
   title: 'Ultimate Tic-Tac-Toe',
   extraThemes: [
+    { id: 'dark', label: 'Dark' },
     { id: 'chalk', label: 'Chalkboard' },
     { id: 'notebook', label: 'Notebook paper' },
   ],
+  hideHubThemes: ['light', 'neon', 'terminal'],
 });
 
 const LEVELS: Record<UltLevel, { name: string; desc: string }> = {

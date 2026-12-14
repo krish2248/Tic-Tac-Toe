@@ -175,13 +175,15 @@ export interface HubBarOpts {
   gameId: string;
   title: string;
   extraThemes?: { id: string; label: string }[];
+  /** Hub theme ids this game does not offer. */
+  hideHubThemes?: string[];
   onSettings?: () => void;
 }
 
 export function mountHubBar(target: HTMLElement, opts: HubBarOpts): HTMLElement {
   const bar = document.createElement('header');
   bar.className = 'hubbar';
-  const themes = [...(opts.extraThemes ?? []), ...HUB_THEMES];
+  const themes = [...(opts.extraThemes ?? []), ...HUB_THEMES.filter((t) => !opts.hideHubThemes?.includes(t.id))];
   bar.innerHTML = `
     <a class="brand" href="${HUB_URL}" title="Back to Krish's Arcade">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="12.5" r="1.6" fill="currentColor"/><path d="M15 11h4M17 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

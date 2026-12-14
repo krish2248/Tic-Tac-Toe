@@ -1,4 +1,4 @@
-import { seeded, prefersReducedMotion, noise, tone, currentTheme } from './kit/kit';
+import { seeded, prefersReducedMotion, noise, currentTheme } from './kit/kit';
 import type { Ultimate, Classic } from './engine/rules';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -29,7 +29,6 @@ export function markSvg(mark: 1 | 2, seed: number, animate: boolean, big = false
 export function scribble(): void {
   const t = currentTheme();
   if (t === 'chalk') noise({ dur: 0.18, gain: 0.25, freq: 3800, q: 0.7, slideTo: 2400 });
-  else if (t === 'terminal') tone({ freq: 1200, dur: 0.04, type: 'square', gain: 0.05 });
   else noise({ dur: 0.12, gain: 0.18, freq: 5200, q: 1.2, slideTo: 3000 });
 }
 
