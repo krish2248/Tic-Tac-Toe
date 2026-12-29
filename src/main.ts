@@ -20,7 +20,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 mountHubBar(app, {
   gameId: GAME_ID,
-  title: 'Ultimate Tic-Tac-Toe',
+  title: 'Tic-Tac-Toe',
   extraThemes: [
     { id: 'dark', label: 'Dark' },
     { id: 'chalk', label: 'Chalkboard' },
@@ -58,7 +58,7 @@ let cleanup: (() => void) | null = null;
 
 // ================================================================ menu
 function menu() {
-  document.title = 'Ultimate Tic-Tac-Toe — play vs AI, a friend, or the daily puzzle';
+  document.title = 'Tic-Tac-Toe — classic 3×3 and Ultimate, vs AI or a friend';
   const s = stats();
   const lv = (l: string) => {
     const sub = s.filter((x) => x.mode === 'ult-bot' && x.level === l);
@@ -66,14 +66,24 @@ function menu() {
   };
   const dailyDone = store.get<string>('ttt:daily-done', '') === todayKey();
   view.innerHTML = `
-  <section class="hero">
-    <div>
-      <p class="kicker">Tic-tac-toe, but deep</p>
-      <h1>Ultimate<br>Tic-Tac-Toe</h1>
-      <p class="lede">Nine boards in one. Where you play decides where your opponent must play next. Easy to learn, genuinely hard to master — and almost nowhere else to play it well.</p>
-      <div class="row"><a class="btn btn-primary" href="#/u/bot/medium">Play vs AI</a><a class="btn" href="#/u/online">Play a friend</a><a class="btn btn-ghost" href="#/tutorial">How it works</a></div>
+  <section class="section intro">
+    <h1>Tic-Tac-Toe</h1>
+    <p class="lede">The one you know, and the one that keeps you thinking.</p>
+    <div class="modes">
+      <article class="card mode">
+        <svg class="mini" viewBox="0 0 90 90" aria-hidden="true"><path class="grid" d="M30 6V84M60 6V84M6 30H84M6 60H84"/><path class="x" d="M37 37l16 16M53 37L37 53M7 7l16 16M23 7L7 23"/><circle class="o" cx="75" cy="15" r="8.5"/><circle class="o" cx="15" cy="75" r="8.5"/></svg>
+        <h2>Classic 3×3</h2>
+        <p>Three in a row wins. A game takes a minute.</p>
+        <div class="row">${(Object.keys(CLASSIC) as ClassicLevel[]).map((l) => `<a class="btn${l === 'easy' ? ' btn-primary' : ''}" href="#/c/bot/${l}">${CLASSIC[l]}</a>`).join('')}<a class="btn" href="#/c/local">2 players</a></div>
+      </article>
+      <article class="card mode">
+        <svg class="mini" viewBox="0 0 90 90" aria-hidden="true"><path class="grid" d="M30 6V84M60 6V84M6 30H84M6 60H84"/><path class="fine" d="${[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => `M${c * 30 + 11} ${r * 30 + 5}v20m8-20v20M${c * 30 + 5} ${r * 30 + 11}h20m-20 8h20`)).join('')}"/><path class="x" d="M35 35l20 20M55 35L35 55"/><circle class="o" cx="75" cy="15" r="10"/></svg>
+        <h2>Ultimate</h2>
+        <p>Nine boards in one. Your move decides where your opponent must play next.</p>
+        <div class="row"><a class="btn btn-primary" href="#/u/bot/medium">Play vs AI</a><a class="btn" href="#/u/online">Play a friend</a><a class="btn btn-ghost" href="#/tutorial">How it works</a></div>
+      </article>
     </div>
-    <a class="card daily" href="#/u/daily"><span>Daily puzzle · ${todayKey()}</span><b>${dailyDone ? 'Solved ✓' : 'Win in 2'}</b><small>🔥 ${dailyStreak()} day streak</small></a>
+    <a class="card daily" href="#/u/daily"><span>Daily puzzle · ${todayKey()}</span><b>${dailyDone ? 'Solved ✓' : 'Win in 2'}</b><small>${dailyStreak()} day streak</small></a>
   </section>
   <section class="section">
     <h2>Ultimate vs AI</h2>
@@ -88,8 +98,6 @@ function menu() {
     <div class="levels">
       <a class="card level" href="#/u/local"><b>Ultimate, 2 players</b><span>Pass and play on one screen</span></a>
       <a class="card level" href="#/u/online"><b>Ultimate online</b><span>Send a link to a friend</span></a>
-      ${(Object.keys(CLASSIC) as ClassicLevel[]).map((l) => `<a class="card level" href="#/c/bot/${l}"><b>Classic · ${CLASSIC[l]}</b><span>The 3×3 warm-up${l === 'perfect' ? ' — best you can do is draw' : ''}</span></a>`).join('')}
-      <a class="card level" href="#/c/local"><b>Classic, 2 players</b><span>Old school</span></a>
       <a class="card level" href="#/stats"><b>Your stats</b><span>${s.length} games played</span></a>
     </div>
   </section>
