@@ -1,10 +1,23 @@
-# Ultimate Tic-Tac-Toe
+# Tic-Tac-Toe: classic and Ultimate
 
-![A finished game on the chalkboard theme](docs/screenshot.png)
+![Choose classic 3×3 or Ultimate](docs/screenshot.png)
 
 **Play:** https://krish2248.github.io/Tic-Tac-Toe/
 
-Nine tic-tac-toe boards in one: the cell you play in decides which small board your opponent must play in next. Plus classic 3×3 as a warm-up.
+Two games in one place. Classic 3×3 is the one you know. Ultimate is nine of those boards at once, and the cell you play in decides which board your opponent must play in next.
+
+| | Classic 3×3 | Ultimate |
+|---|---|---|
+| Boards | 1 | 9 |
+| To win | Three in a row | Three small boards in a row |
+| Against the computer | Beatable, Tricky, Unbeatable | Easy, Medium, Hard, Insane |
+| Two players, one screen | Yes | Yes |
+| Online with a friend | No | Yes |
+| Daily puzzle | No | Yes |
+
+| Classic | Ultimate |
+|---|---|
+| ![Classic board](docs/classic.png) | ![Ultimate board](docs/ultimate.png) |
 
 ## Features
 - **Ultimate vs AI**: Monte Carlo Tree Search in a Web Worker. Easy 200 / Medium 2,000 / Hard 20,000 simulations per move, Insane thinks for 2 seconds. Playouts always take an immediate game win.
