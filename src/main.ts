@@ -5,6 +5,9 @@ import { Ultimate, Classic, encodeMoves, decodeMoves, type ClassicLevel } from '
 import { Engine, type UltLevel, type Puzzle } from './engine/client';
 import { UltimateView, ClassicView, scribble } from './view';
 import { peerSession, type OnlineSession } from './net/online';
+import { initPortal } from './portal';
+
+void initPortal().catch(() => {}); // game-portal builds only
 
 const GAME_ID = 'tic-tac-toe';
 // Dark is the default; a saved theme this game no longer offers (Light, Neon, Terminal) falls back to it.

@@ -23,4 +23,6 @@ npm run dev
 npm test     # rules, all 8 lines, draws, Ultimate send/capture/free-move rules, perfect classic AI, MCTS strength
 npm run build
 ```
+`VITE_PORTAL=crazygames` or `VITE_PORTAL=gamedistribution` (+ `VITE_GD_GAME_ID`) builds a version with that portal's SDK: ads only between games, and a rewarded ad only for the daily-puzzle hint.
+
 MIT licence.
